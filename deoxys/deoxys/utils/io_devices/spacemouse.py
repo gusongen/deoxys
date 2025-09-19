@@ -244,17 +244,18 @@ class SpaceMouse:
                         t_click = time.time()
                         elapsed_time = t_click - t_last_click
                         t_last_click = t_click
-                        self.single_click_and_hold = True
+                        if elapsed_time > 0.5:
+                            self.single_click_and_hold = not self.single_click_and_hold
 
                     # release left button
-                    if d[1] == 0:
-                        self.single_click_and_hold = False
+                    # if d[1] == 0:
+                    #     self.single_click_and_hold = False
 
                     # right button is for reset
-                    if d[1] == 2:
-                        self._reset_state = 1
-                        self._enabled = False
-                        self._reset_internal_state()
+                    # if d[1] == 2:
+                    #     self._reset_state = 1
+                    #     self._enabled = False
+                    #     self._reset_internal_state()
 
     @property
     def control(self):

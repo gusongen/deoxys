@@ -73,14 +73,18 @@ def main():
                         - np.array(reset_joint_positions)
                     )
                 )
-                < 1e-3
+                < 3e-3
             ):
                 break
         robot_interface.control(
             controller_type=controller_type,
             action=action,
             controller_cfg=controller_cfg,
+            # termination=True
         )
+        print(controller_type)
+        print(action)
+        print(controller_cfg)
     robot_interface.close()
 
 
